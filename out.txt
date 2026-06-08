@@ -1,0 +1,119 @@
+700-  // Navigation: 'dashboard' | 'analyzer' | 'synthesizer' | 'manuscript' | 'meetings'
+701-  const [activeTab, setActiveTab] = useState<string>("dashboard");
+702-  const [selectedEqId, setSelectedEqId] = useState<string>("s_vt");
+703-
+704-  // Slider simulator values
+705:  const [simValues, setSimValues] = useState<Record<string, number>>({});
+706-  const [equilibriumMode, setEquilibriumMode] = useState<boolean>(true);
+707-  const [lockedVars, setLockedVars] = useState<Record<string, boolean>>({});
+708-  const [sweepingVar, setSweepingVar] = useState<string | null>(null);
+709-  const sweepingDirectionRef = useRef<number>(1);
+710-  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
+--
+1164-    localStorage.setItem("sumarnkant_presets", JSON.stringify(updated));
+1165-    notify(`Deleted Preset: "${name}"`);
+1166-  };
+1167-
+1168-  const handleLoadPreset = (preset: RelationalPreset) => {
+1169:    setSimValues(preset.simValues);
+1170-    setEquilibriumMode(preset.equilibriumMode);
+1171-    notify(`Loaded Preset: "${preset.name}"`);
+1172-  };
+1173-
+1174-  // Get active equation
+--
+1380-    if (activeEq) {
+1381-      const initial: Record<string, number> = {};
+1382-      activeEq.variables.forEach((v) => {
+1383-        initial[v.symbol] = v.defaultValue;
+1384-      });
+1385:      setSimValues(initial);
+1386-      setLastChangedVar(activeEq.variables[0]?.symbol || "");
+1387-
+1388-      // Update usage dates
+1389-      setEquationUsageDates((prev) => ({
+1390-        ...prev,
+--
+1475-
+1476-  // State Calculation solver (Sumarnkant Algebra engine)
+1477-  const handleVariableChange = (symbol: string, value: number) => {
+1478-    if (lockedVars[symbol]) return; // Prevent changing a locked variable
+1479-    const updated = { ...simValues, [symbol]: value };
+1480:    setSimValues(updated);
+1481-    setLastChangedVar(symbol);
+1482-
+1483-    if (equilibriumMode && activeEq.id !== "g_kt") {
+1484-      const vars = activeEq.variables;
+1485-      if (vars.length === 3) {
+--
+1523-            // Default: Scale factor B to compensate: B = A / C
+1524-            updated[symbolB] = Number((value / updated[symbolC]).toFixed(2));
+1525-          }
+1526-        }
+1527-      }
+1528:      setSimValues(updated);
+1529-    }
+1530-  };
+1531-
+1532-  // Auto-Sweep Effect
+1533-  useEffect(() => {
+--
+1537-      (variable) => variable.symbol === sweepingVar,
+1538-    );
+1539-    if (!v) return;
+1540-
+1541-    const interval = setInterval(() => {
+1542:      setSimValues((prev) => {
+1543-        const currentVal =
+1544-          prev[sweepingVar] !== undefined ? prev[sweepingVar] : v.defaultValue;
+1545-        const range = v.max - v.min;
+1546-        const sweepStep = Math.max(v.step, range * 0.005); // 0.5% of range per tick
+1547-
+--
+3063-                              (
+3064-                                updated[vars[1].symbol] *
+3065-                                updated[vars[2].symbol]
+3066-                              ).toFixed(2),
+3067-                            );
+3068:                            setSimValues(updated);
+3069-                          }
+3070-                          notify("Perfect Mathematical Balance enforced.");
+3071-                        }}
+3072-                        className={`relative z-10 text-xs px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer ${equilibriumMode ? "text-slate-950 font-bold" : "text-slate-400 hover:text-slate-200"}`}
+3073-                      >
+--
+3158-                            onClick={() => {
+3159-                              const initial: Record<string, number> = {};
+3160-                              activeEq.variables.forEach((v) => {
+3161-                                initial[v.symbol] = v.defaultValue;
+3162-                              });
+3163:                              setSimValues(initial);
+3164-                              setLockedVars({});
+3165-                              notify(
+3166-                                "Variable configurations reset to default.",
+3167-                              );
+3168-                            }}
+--
+4585-                                            const updated = {
+4586-                                              ...simValues,
+4587-                                              [log.variableSymbol]:
+4588-                                                log.originalValue,
+4589-                                            };
+4590:                                            setSimValues(updated);
+4591-                                            setLastChangedVar(
+4592-                                              log.variableSymbol,
+4593-                                            );
+4594-
+4595-                                            if (
+--
+4638-                                                        : vars[2].defaultValue)
+4639-                                                    ).toFixed(2),
+4640-                                                  );
+4641-                                                }
+4642-                                              }
+4643:                                              setSimValues(updated);
+4644-                                            }
+4645-                                          }
+4646-                                          notify(
+4647-                                            `Reverted ${log.variableSymbol} variation to ${log.originalValue} ${log.originalUnit}`,
+4648-                                          );

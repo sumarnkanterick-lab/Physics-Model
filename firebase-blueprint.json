@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "uid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "UserEquation": {
+      "title": "UserEquation",
+      "description": "Custom equation created or saved by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "payload": { "type": "string", "description": "Serialized JSON string of the PhysicsEquation or other states." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile."
+    },
+    "/users/{userId}/equations/{equationId}": {
+      "schema": "UserEquation",
+      "description": "User saved equations."
+    }
+  }
+}

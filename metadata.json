@@ -1,0 +1,6 @@
+{
+  "name": "Sumarnkant Physics Portal",
+  "description": "Interactive academic workspace and presentation portal for the Sumarnkant Relational Framework of Mathematical Physics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

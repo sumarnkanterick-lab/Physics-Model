@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  /* Sophisticated Dark Color Palette Mapping */
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-350: #a1a1aa;
+  --color-slate-400: #a1a1aa;
+  --color-slate-450: #71717a;
+  --color-slate-500: #71717a;
+  --color-slate-550: #52525b;
+  --color-slate-600: #52525b;
+  --color-slate-650: #3f3f46;
+  --color-slate-700: #27272a;
+  --color-slate-750: #1c1c1f;
+  --color-slate-800: #121214;
+  --color-slate-850: #18181b;
+  --color-slate-900: #080808;
+  --color-slate-950: #050505;
+
+  --color-brand-900: #050505;
+
+  /* Accent Map: Glowing Luxury Gold */
+  --color-teal-50: rgba(212, 175, 55, 0.05);
+  --color-teal-100: rgba(212, 175, 55, 0.1);
+  --color-teal-200: rgba(212, 175, 55, 0.2);
+  --color-teal-300: #e2c25c;
+  --color-teal-400: #d4af37;
+  --color-teal-500: #d4af37;
+  --color-teal-600: #bda031;
+  --color-teal-700: #a38520;
+  --color-teal-800: #826815;
+  --color-teal-900: #524009;
+  --color-teal-950: #221a02;
+
+  --color-blue-500: #d4af37;
+  --color-blue-600: #bda031;
+}
+
+/* Custom Paper Styles for Academic feel */
+.academic-paper {
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+.math-symbol {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Custom Scrollbar for sleek workspace look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.4);
+}
+
+/* Hard print styles to translate our dashboard into a flawless physical paper */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always !important;
+  }
+
+  .academic-paper-print {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-family: var(--font-serif) !important;
+    color: black !important;
+  }
+
+  /* Force light backgrounds or hide shadows for high-quality printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Styles applied temporarily during PDF export via jsPDF */
+.pdf-exporting {
+  background-color: white !important;
+  color: black !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.pdf-exporting * {
+  color: black !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.pdf-exporting .no-print {
+  display: none !important;
+}
+/* except specific gold elements we want to keep */
+.pdf-exporting .text-\\[\\#d4af37\\], 
+.pdf-exporting .text-\\[\\#d4af37\\] * {
+  color: #d4af37 !important;
+}
